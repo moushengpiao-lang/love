@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>王晓采 ❤️ 朴谋圣</title>
+
+<style>
+
+body{
+margin:0;
+background:black;
+color:white;
+text-align:center;
+font-family:Arial;
+overflow:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+}
+
+h1{
+margin-top:120px;
+font-size:55px;
+color:pink;
+animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{ text-shadow:0 0 10px pink;}
+to{ text-shadow:0 0 30px red;}
+}
+
+.timer{
+font-size:35px;
+color:white;
+margin-top:20px;
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:float 2s linear forwards;
+}
+
+@keyframes float{
+0%{opacity:1;transform:translateY(0)}
+100%{opacity:0;transform:translateY(-200px)}
+}
+
+.rain{
+position:fixed;
+color:pink;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(110vh)}
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+
+<h1>朴谋圣 ❤️ 王晓采</h1>
+
+<h2>我们的爱情已经持续</h2>
+
+<div class="timer" id="timer"></div>
+
+<p>2023年3月16日 我们在一起</p>
+
+<audio autoplay loop>
+<source src="https://files.freemusicarchive.org/storage-freemusicarchive-org/music/no_curator/Scott_Holmes_Music/Love/Scott_Holmes_Music_-_01_-_Our_Big_Adventure.mp3">
+</audio>
+
+<script>
+
+var start=new Date("2023-03-16 00:00:00")
+
+function updateTimer(){
+
+var now=new Date()
+var diff=now-start
+
+var days=Math.floor(diff/1000/60/60/24)
+var hours=Math.floor(diff/1000/60/60)%24
+var minutes=Math.floor(diff/1000/60)%60
+var seconds=Math.floor(diff/1000)%60
+
+document.getElementById("timer").innerHTML=
+days+" 天 "+hours+" 小时 "+minutes+" 分 "+seconds+" 秒"
+
+}
+
+setInterval(updateTimer,1000)
+
+document.addEventListener("click",function(e){
+
+var heart=document.createElement("div")
+
+heart.innerHTML="❤️"
+heart.className="heart"
+
+heart.style.left=e.clientX+"px"
+heart.style.top=e.clientY+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(function(){
+heart.remove()
+},2000)
+
+})
+
+function createHeart(){
+
+var heart=document.createElement("div")
+
+heart.className="rain"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+heart.style.fontSize=Math.random()*20+10+"px"
+heart.style.animationDuration=Math.random()*3+2+"s"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{
+heart.remove()
+},5000)
+
+}
+
+setInterval(createHeart,300)
+
+var canvas=document.getElementById("stars")
+var ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+var stars=[]
+
+for(let i=0;i<200;i++){
+
+stars.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2
+})
+
+}
+
+function draw(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+ctx.fillStyle="white"
+
+stars.forEach(s=>{
+ctx.beginPath()
+ctx.arc(s.x,s.y,s.r,0,Math.PI*2)
+ctx.fill()
+})
+
+requestAnimationFrame(draw)
+
+}
+
+draw()
+
+</script>
+
+</body>
+</html>
